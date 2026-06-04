@@ -2,7 +2,8 @@ const Workout = require('../models/workoutModel')
 const mongoose = require('mongoose')
 
 exports.getAllWorkouts = async(req,res)=>{
-    const workouts = await Workout.find({}).sort({createdAt: -1})
+    const user_id = req.user._id
+    const workouts = await Workout.find({user_id}).sort({createdAt: -1})
     if(!workouts)
         return res.status(404).json({error: "No Workouts are there"})
     res.status(200).json(workouts)
@@ -40,7 +41,8 @@ exports.createWorkout = async(req,res)=>{
     }
 
     try{
-        const workout = await Workout.create({title,reps,loads})
+        const user_id = req.user._id
+        const workout = await Workout.create({title,reps,loads,user_id})
         res.status(200).json(workout)
     }catch(error){
         res.status(400).json({

@@ -1,6 +1,7 @@
 const express = require('express')
 const dotenv = require('dotenv')
 const workoutRoutes = require('./routes/workout')
+const userRoutes = require('./routes/user')
 const mongoose = require('mongoose')
 
 dotenv.config()
@@ -20,6 +21,7 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/workouts',workoutRoutes)
+app.use('/user',userRoutes)
 
 mongoose.connect(process.env.MONGO_URI)
 .then(()=>{
